@@ -1,0 +1,16 @@
+# Folder
+__pycache__
+.venv
+extra-docs
+dist
+build
+output
+database
+temp
+
+# Files
+.env
+**/*.spec
+**/*.pyc
+output_blurred.jpg
+output_resized.jpg
