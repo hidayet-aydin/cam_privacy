@@ -5,9 +5,13 @@ import cv2
 import numpy as np
 from fastapi import UploadFile, HTTPException
 
-from src.config import IMG_WIDTH, IMG_HEIGHT
-from src.config import FACE_CONF, PLATE_CONF, BLUR_KERNEL, BLUR_SIGMA
+IMG_WIDTH = 960
+IMG_HEIGHT = 768
 
+FACE_CONF = 0.35
+PLATE_CONF = 0.05
+BLUR_KERNEL = 99
+BLUR_SIGMA = 30
 
 models = {}
 

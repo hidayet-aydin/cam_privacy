@@ -3,10 +3,10 @@ import cv2
 from fastapi.responses import JSONResponse, Response
 from fastapi import FastAPI, UploadFile, File, HTTPException
 
+from src.config import settings
 from src.yolo import process_image
 from src.schema import BlurResponse
 from src.contextmanager import lifespan
-
 
 app = FastAPI(lifespan=lifespan)
 
@@ -86,6 +86,6 @@ if __name__ == "__main__":
 
     uvicorn.run(
         app,
-        host="0.0.0.0",
-        port=8000
+        host=settings.HOST,
+        port=settings.PORT
     )

@@ -1,10 +1,18 @@
-IMG_WIDTH = 960
-IMG_HEIGHT = 768
+from pydantic_settings import BaseSettings
 
-FACE_CONF = 0.35
-PLATE_CONF = 0.05
-BLUR_KERNEL = 99
-BLUR_SIGMA = 30
 
-FACE_MODEL_PATH = "./models/yolov8n-face.pt"
-PLATE_MODEL_PATH = "./models/license-plate-detection.pt"
+# env config
+class Settings(BaseSettings):
+    FACE_MODEL_PATH: str
+    PLATE_MODEL_PATH: str
+    HOST: str = "0.0.0.0"
+    PORT: int = 3002
+
+    class Config:
+        env_file = ".env"
+
+
+settings = Settings()
+
+FACE_MODEL_PATH = settings.FACE_MODEL_PATH
+PLATE_MODEL_PATH = settings.PLATE_MODEL_PATH

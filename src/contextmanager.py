@@ -5,8 +5,7 @@ from ultralytics import YOLO
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
-from src.yolo import models
-from src.config import IMG_WIDTH, IMG_HEIGHT
+from src.yolo import models, IMG_WIDTH, IMG_HEIGHT
 from src.config import FACE_MODEL_PATH, PLATE_MODEL_PATH
 
 
