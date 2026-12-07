@@ -4,9 +4,9 @@ import threading
 import cv2
 import numpy as np
 from fastapi import UploadFile, HTTPException
+from src.config import LOCAL_SAVE, OUTPUT_RESIZE, OUTPUT_BLUR
+from src.config import IMG_WIDTH, IMG_HEIGHT
 
-IMG_WIDTH = 960
-IMG_HEIGHT = 768
 
 FACE_CONF = 0.35
 PLATE_CONF = 0.05
@@ -16,9 +16,6 @@ BLUR_SIGMA = 30
 models = {}
 
 gpu_lock = threading.Lock()
-
-OUTPUT_RESIZE = "output_resized.jpg"
-OUTPUT_BLUR = "output_blurred.jpg"
 
 
 def inference(img):
@@ -112,7 +109,8 @@ def process_image(file: UploadFile):
     img = cv2.resize(img, (IMG_WIDTH, IMG_HEIGHT))
     load_time = (time.time() - t0) * 1000
 
-    cv2.imwrite(OUTPUT_RESIZE, img, [cv2.IMWRITE_JPEG_QUALITY, 95])
+    if LOCAL_SAVE:
+        cv2.imwrite(OUTPUT_RESIZE, img, [cv2.IMWRITE_JPEG_QUALITY, 95])
 
     t1 = time.time()
     with gpu_lock:
@@ -123,7 +121,8 @@ def process_image(file: UploadFile):
     face_count, plate_count = blur(img, face_results, plate_results)
     blur_time = (time.time() - t2) * 1000
 
-    cv2.imwrite(OUTPUT_BLUR, img, [cv2.IMWRITE_JPEG_QUALITY, 95])
+    if LOCAL_SAVE:
+        cv2.imwrite(OUTPUT_BLUR, img, [cv2.IMWRITE_JPEG_QUALITY, 95])
 
     print("\n=== RESULT ===")
     print(f"Faces        : {face_count}")
