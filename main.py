@@ -11,6 +11,13 @@ from src.contextmanager import lifespan
 app = FastAPI(lifespan=lifespan)
 
 
+@app.get("/health", tags=["Anonymization"], summary="Health Check",)
+def health():
+    return {
+        "status": "healthy"
+    }
+
+
 @app.post("/blur/metric",
           response_model=BlurResponse,
           tags=["Anonymization"],
