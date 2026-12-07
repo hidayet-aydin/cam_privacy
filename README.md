@@ -32,6 +32,15 @@ pip install numpy opencv-python ultralytics torch torchvision omegaconf fastapi 
 
 ## Models
 
+### Features
+
+- Fast YOLO-based inference
+- Face anonymization
+- License plate anonymization
+- GPU acceleration (CUDA supported)
+- REST API endpoint via FastAPI
+- Easy deployment on Jetson Orin, RTX workstations, or Linux servers
+
 ### Face Detection
 
 Model (2026-12-06):
@@ -54,15 +63,6 @@ Configuration:
 PLATE_MODEL_PATH = "./models/license-plate-detection.pt"
 ```
 
-### Features
-
-- Fast YOLO-based inference
-- Face anonymization
-- License plate anonymization
-- GPU acceleration (CUDA supported)
-- REST API endpoint via FastAPI
-- Easy deployment on Jetson Orin, RTX workstations, or Linux servers
-
 ## Project Structure
 
 ```sh
@@ -78,7 +78,22 @@ PLATE_MODEL_PATH = "./models/license-plate-detection.pt"
 ├── requirements.txt
 └── src
     ├── config.py
+    ├── contextmanager.py
+    ├── helper.py
+    ├── schema.py
     └── yolo.py
+```
+
+## Environments (.env)
+
+```sh
+FACE_MODEL_PATH="models/yolov8n-face.pt"
+PLATE_MODEL_PATH="models/license-plate-detection.pt"
+LOCAL_SAVE=False
+IMG_WIDTH = 960
+IMG_HEIGHT = 768
+HOST=0.0.0.0
+PORT=3002
 ```
 
 ## Running the Service
@@ -105,4 +120,74 @@ Or, run the provided test script:
 
 ```sh
 ./docs/local.test.sh
+```
+
+## Create Service File
+
+```bash
+sudo nano /etc/systemd/system/anonymize-agent.service
+```
+
+Service configuration:
+
+```ini
+[Unit]
+Description=Camera Privacy (Anonymizing) Agent
+After=network.target
+
+[Service]
+Type=simple
+
+User=ubuntu
+Group=ubuntu
+
+WorkingDirectory=/opt/anonymize-agent
+ExecStart=/opt/anonymize-agent/venv/bin/python /opt/anonymize-agent/main.py
+Restart=always
+RestartSec=5
+
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
+```
+
+### Enable Service
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable anonymize-agent
+sudo systemctl start anonymize-agent
+```
+
+### Stop Service
+
+```bash
+sudo systemctl stop anonymize-agent
+```
+
+### Restart Service
+
+```bash
+sudo systemctl restart anonymize-agent
+```
+
+### Service Status
+
+```bash
+sudo systemctl status anonymize-agent
+```
+
+### View Logs
+
+Live log streaming:
+
+```bash
+sudo journalctl -u anonymize-agent -f
+```
+
+Last 100 log entries:
+
+```bash
+sudo journalctl -u anonymize-agent -n 100
 ```
